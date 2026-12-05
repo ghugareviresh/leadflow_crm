@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="LeadFlow CRM - Sales and revenue intelligence workspace">
+    <title>LeadFlow | Sales Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/ui/css/style.css">
+</head>
+
+<body>
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="/ui/">
+            <span class="brand-symbol">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span class="brand-name">leadflow<span>.</span></span>
+        </a>
+
+        <div class="workspace-card">
+            <div class="workspace-avatar">LF</div>
+            <div class="workspace-info">
+                <strong>LeadFlow HQ</strong>
+                <span>Sales workspace</span>
+            </div>
+            <span class="workspace-indicator"></span>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="main-nav">
+            <button class="nav-item active" data-page="overview">
+                <span class="nav-icon">01</span>
+                <span>Overview</span>
+                <span class="nav-arrow">↗</span>
+            </button>
+            <button class="nav-item" data-page="agents" data-admin-only>
+                <span class="nav-icon">03</span>
+                <span>Agent management</span>
+            </button>
+            <button class="nav-item" data-page="leads">
+                <span class="nav-icon">02</span>
+                <span>Lead management</span>
+            </button>
+
+            <button class="nav-item" data-page="deposits">
+                <span class="nav-icon">03</span>
+                <span>Deposits</span>
+            </button>
+
+            <button class="nav-item" data-page="commissions">
+                <span class="nav-icon">04</span>
+                <span>Commissions</span>
+            </button>
+        </nav>
+
+        <div class="nav-label intelligence-label">ANALYTICS</div>
+
+        <nav class="main-nav">
+            <button class="nav-item" data-page="reports">
+                <span class="nav-icon">05</span>
+                <span>Performance reports</span>
+            </button>
+
+            <button class="nav-item" data-page="radar">
+                <span class="nav-icon">06</span>
+                <span>Revenue Radar</span>
+                <span class="nav-tag">NEW</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-promo">
+                <div class="promo-decoration">LF</div>
+                <span class="promo-kicker">THE LEADFLOW WAY</span>
+                <strong>Turn every opportunity into progress.</strong>
+                <p>One workspace. Clearer decisions. Better momentum.</p>
+            </div>
+
+            <div class="profile-row">
+                <div class="profile-avatar" id="profileAvatar">?</div>
+
+                <div class="profile-details">
+                    <strong id="profileName">Not signed in</strong>
+                    <span id="profileRole">Connect your account</span>
+                </div>
+
+                <button class="profile-menu" id="logoutBtn" title="Sign out" aria-label="Sign out">
+                    ...
+                </button>
+            </div>
+
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    WORKSPACE
+                    <span>/</span>
+                    <strong id="breadcrumbPage">Overview</strong>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="connection-pill" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    <span>Not connected</span>
+                </div>
+
+                <button class="icon-button" id="refreshBtn" title="Refresh dashboard" aria-label="Refresh dashboard">
+                    ↻
+                </button>
+
+                <button class="user-button" id="loginOpenBtn">
+                    <span class="user-button-avatar" id="topAvatar">?</span>
+                    <span id="topUserName">Sign in</span>
+                    <span class="user-chevron">⌄</span>
+                </button>
+
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section class="content">
+
+            <!-- INTRODUCTION -->
+            <section class="hero-section">
+
+                <div class="hero-copy">
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        SALES INTELLIGENCE PLATFORM
+                    </div>
+
+                    <h1 id="welcomeTitle">
+                        Make your next<br>
+                        move <span>count.</span>
+                    </h1>
+
+                    <p class="welcome-subtitle" id="welcomeSubtitle">
+                        Your leads, deposits and commissions. One connected view of your business.
+                    </p>
+
+                    <div class="hero-actions">
+                        <button class="primary-button" id="connectBtn">
+                            Connect account
+                            <span>↗</span>
+                        </button>
+
+                        <div class="hero-note">
+                            <span class="hero-note-dot"></span>
+                            Your sales workspace starts here
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="hero-visual">
+
+                    <div class="visual-topline">
+                        <span>THE BIGGER PICTURE</span>
+                        <span class="visual-number">01 / 04</span>
+                    </div>
+
+                    <div class="visual-center">
+
+                        <div class="visual-orbit orbit-outer"></div>
+                        <div class="visual-orbit orbit-inner"></div>
+
+                        <div class="visual-core">
+                            <span class="core-label">LEADFLOW</span>
+                            <strong>LF.</strong>
+                            <span class="core-caption">CONNECTED GROWTH</span>
+                        </div>
+
+                        <div class="orbit-node node-one">
+                            <span>LEADS</span>
+                        </div>
+
+                        <div class="orbit-node node-two">
+                            <span>SALES</span>
+                        </div>
+
+                        <div class="orbit-node node-three">
+                            <span>REVENUE</span>
+                        </div>
+
+                    </div>
+
+                    <div class="visual-bottomline">
+                        <span>FROM FIRST CONTACT</span>
+                        <span class="visual-line"></span>
+                        <span>TO REVENUE</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- LIVE STATUS STRIP -->
+            <section class="date-strip">
+
+                <div class="date-strip-left">
+                    <span class="live-pulse"></span>
+                    <strong>WORKSPACE STATUS</strong>
+                    <span class="date-divider">/</span>
+                    <span id="todayLabel">YOUR OVERVIEW</span>
+                </div>
+
+                <span class="data-note" id="dataNote">
+                    Sign in to load live business data
+                </span>
+
+            </section>
+
+
+            <!-- BUSINESS METRICS -->
+            <section class="metric-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">YOUR BUSINESS AT A GLANCE</span>
+                        <h2>The numbers that matter.</h2>
+                    </div>
+
+                    <span class="section-index">OVERVIEW / 01</span>
+                </div>
+
+                <div class="metric-grid">
+
+                    <article class="metric-card metric-featured">
+                        <div class="metric-top">
+                            <span class="metric-label">TOTAL LEADS</span>
+                            <span class="metric-icon">L</span>
+                        </div>
+
+                        <div class="metric-value" id="totalLeads">—</div>
+
+                        <div class="metric-bottom">
+                            <span class="metric-footnote">Accessible opportunities</span>
+                            <span class="metric-spark">↗</span>
+                        </div>
+                    </article>
+
+
+                    <article class="metric-card">
+                        <div class="metric-top">
+                            <span class="metric-label">CONVERTED LEADS</span>
+                            <span class="metric-icon">C</span>
+                        </div>
+
+                        <div class="metric-value" id="convertedLeads">—</div>
+
+                        <div class="metric-bottom">
+                            <span class="metric-footnote">Successful conversions</span>
+                            <span class="metric-spark">↗</span>
+                        </div>
+                    </article>
+
+
+                    <article class="metric-card">
+                        <div class="metric-top">
+                            <span class="metric-label">CONFIRMED DEPOSITS</span>
+                            <span class="metric-icon">D</span>
+                        </div>
+
+                        <div class="metric-value" id="confirmedDeposits">—</div>
+
+                        <div class="metric-bottom">
+                            <span class="metric-footnote">Verified transactions</span>
+                            <span class="metric-spark">↗</span>
+                        </div>
+                    </article>
+
+
+                    <article class="metric-card metric-money-card">
+                        <div class="metric-top">
+                            <span class="metric-label">TOTAL COMMISSION</span>
+                            <span class="metric-icon">₹</span>
+                        </div>
+
+                        <div class="metric-value metric-money" id="totalCommission">—</div>
+
+                        <div class="metric-bottom">
+                            <span class="metric-footnote">Earned commission</span>
+                            <span class="metric-spark">↗</span>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ANALYTICS AREA -->
+            <section class="dashboard-grid">
+
+                <!-- LEAD JOURNEY -->
+                <article class="panel pipeline-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="section-kicker">THE CONVERSION JOURNEY</span>
+                            <h2>Where leads stand.</h2>
+                            <p>Track how opportunities move through your pipeline.</p>
+                        </div>
+
+                        <span class="panel-index">02</span>
+
+                    </div>
+
+                    <div class="pipeline-overview">
+
+                        <div class="pipeline-total">
+                            <strong id="pipelineTotal">—</strong>
+                            <span>total opportunities</span>
+                        </div>
+
+                        <div class="pipeline-legend">
+                            <span>
+                                <i class="legend-dot converted-dot"></i>
+                                Converted
+                            </span>
+
+                            <span>
+                                <i class="legend-dot progress-dot"></i>
+                                In progress
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="pipeline-bars" id="pipelineBars">
+                        <div class="empty-state">
+                            Sign in to visualize your lead pipeline.
+                        </div>
+                    </div>
+
+                    <div class="pipeline-footer">
+                        <span>LEAD STATUS DISTRIBUTION</span>
+                        <span>LIVE CRM DATA</span>
+                    </div>
+
+                </article>
+
+
+                <!-- REVENUE RADAR -->
+                <article class="panel radar-panel">
+
+                    <div class="radar-heading">
+                        <div>
+                            <span class="section-kicker">INTELLIGENCE ENGINE</span>
+                            <span class="radar-index">03</span>
+                        </div>
+                    </div>
+
+                    <div class="radar-art">
+
+                        <div class="radar-circle radar-circle-one"></div>
+                        <div class="radar-circle radar-circle-two"></div>
+                        <div class="radar-circle radar-circle-three"></div>
+
+                        <div class="radar-cross radar-cross-horizontal"></div>
+                        <div class="radar-cross radar-cross-vertical"></div>
+
+                        <div class="radar-sweep"></div>
+
+                        <div class="radar-center">
+                            <span>RF</span>
+                        </div>
+
+                        <span class="radar-point radar-point-one"></span>
+                        <span class="radar-point radar-point-two"></span>
+                        <span class="radar-point radar-point-three"></span>
+
+                    </div>
+
+                    <div class="radar-content">
+
+                        <span class="radar-overline">YOUR SALES SIGNAL</span>
+
+                        <h2>Revenue <span>Radar.</span></h2>
+
+                        <p class="radar-description" id="radarInsight">
+                            Your sales intelligence will appear here once your account is connected.
+                        </p>
+
+                    </div>
+
+                    <div class="radar-divider"></div>
+
+                    <div class="radar-footer">
+                        <span class="radar-signal"></span>
+                        <span id="radarStatus">AWAITING LIVE DATA</span>
+                        <span class="radar-arrow">↗</span>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- FINANCIAL OVERVIEW -->
+            <section class="bottom-grid">
+
+                <article class="panel deposit-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="section-kicker">FINANCIAL TRACKER</span>
+                            <h2>Deposit overview.</h2>
+                            <p>A quick view of your payment progress.</p>
+                        </div>
+
+                        <span class="panel-index">04</span>
+
+                    </div>
+
+                    <div class="deposit-summary">
+
+                        <div class="deposit-stat">
+                            <span class="deposit-stat-label">
+                                <i class="deposit-indicator confirmed-indicator"></i>
+                                Confirmed amount
+                            </span>
+                            <strong id="confirmedAmount">—</strong>
+                        </div>
+
+                        <div class="deposit-stat">
+                            <span class="deposit-stat-label">
+                                <i class="deposit-indicator pending-indicator"></i>
+                                Pending deposits
+                            </span>
+                            <strong id="pendingDeposits">—</strong>
+                        </div>
+
+                        <div class="deposit-stat">
+                            <span class="deposit-stat-label">
+                                <i class="deposit-indicator rejected-indicator"></i>
+                                Rejected deposits
+                            </span>
+                            <strong id="rejectedDeposits">—</strong>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- NEXT ACTION -->
+                <article class="panel focus-panel">
+
+                    <div class="focus-top">
+                        <span class="section-kicker">THE NEXT MOVE</span>
+                        <span class="focus-number">05</span>
+                    </div>
+
+                    <div class="focus-content">
+                        <div class="focus-mark">→</div>
+
+                        <h2>Keep the momentum moving.</h2>
+
+                        <p>
+                            Review your pipeline, follow up on qualified opportunities
+                            and keep revenue moving forward.
+                        </p>
+
+                        <button class="text-button" data-page="leads">
+                            Explore lead workspace
+                            <span>↗</span>
+                        </button>
+                    </div>
+
+                    <div class="focus-decoration">LEADFLOW.</div>
+
+                </article>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <span>
+                    <strong>LEADFLOW.</strong>
+                    SALES INTELLIGENCE PLATFORM
+                </span>
+
+                <span>Built for better business decisions.</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- LOGIN MODAL -->
+<div class="modal-backdrop" id="loginModal" aria-hidden="true">
+
+    <div class="login-modal">
+
+        <button class="modal-close" id="modalCloseBtn" aria-label="Close">
+            ×
+        </button>
+
+        <div class="modal-brand">
+            <span class="brand-symbol">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span>leadflow<span class="brand-dot">.</span></span>
+        </div>
+
+        <div class="section-kicker">YOUR WORKSPACE AWAITS</div>
+
+        <h2>Welcome<br>to <span>LeadFlow.</span></h2>
+
+        <p class="modal-description">
+            Sign in to access your sales intelligence and business workspace.
+        </p>
+
+        <form id="loginForm">
+
+            <label for="email">Email address</label>
+            <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@company.com"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+            <div class="login-error" id="loginError"></div>
+
+            <button class="primary-button login-submit" type="submit" id="loginSubmit">
+                Sign in
+                <span>↗</span>
+            </button>
+
+        </form>
+
+        <div class="modal-security">
+            <span>●</span>
+            Secure authentication · LeadFlow CRM
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<script src="/ui/js/app.js"></script>
+
+</body>
+</html>
