@@ -7,7 +7,7 @@ alembic
 pydantic-settings
 python-jose[cryptography]
 pwdlib[argon2]
-python-multipartpython -m pip install --upgrade pip
+python-multipart
 email-validator
 pytest
 httpx
